@@ -1,5 +1,6 @@
 // 404 page shown for unknown routes, styled like the landing page.
 import Link from "next/link";
+import { asset } from "@/lib/base-path";
 
 // Page title for the 404 route.
 export const metadata = { title: "Page not found · EasyOmicsMarker" };
@@ -10,7 +11,7 @@ export default function NotFound() {
     <main className="fluid-bg fixed inset-0 flex items-center overflow-hidden px-6 py-6 sm:px-12 lg:px-20">
       <div className="landing-copy relative z-10 w-full max-w-2xl text-left">
         <span className="landing-logo flex items-center justify-center" style={{ width: "clamp(56px, 12vh, 112px)", height: "clamp(56px, 12vh, 112px)", marginBottom: "clamp(8px, 2.5vh, 24px)" }}>
-          <img src="/logo.png" alt="Pharmaco-Omics Lab" className="h-full w-auto object-contain drop-shadow-[0_8px_22px_rgba(0,0,0,0.35)]" />
+          <img src={asset("/logo.png")} alt="Pharmaco-Omics Lab" className="h-full w-auto object-contain drop-shadow-[0_8px_22px_rgba(0,0,0,0.35)]" />
         </span>
         <div className="landing-title bg-gradient-to-r from-cyan-100 via-sky-300 to-brand-500 bg-clip-text font-bold leading-none tracking-tight text-transparent drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)]"
           style={{ fontSize: "clamp(4rem, min(18vh, 26vw), 10rem)" }}>

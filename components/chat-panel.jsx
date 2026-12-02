@@ -12,6 +12,7 @@ import { GUIDES } from "@/lib/llm-guide";
 import { chatSystem, buildGroups, defaultKeys, itemKeys, itemDefaults, groupKeys, chosenParts, composeContext, buildMessage, estimateTokens, asksHowTo } from "@/lib/chat-context";
 import { figureToCanvas } from "@/lib/export";
 import { Tour } from "@/components/tour";
+import { asset } from "@/lib/base-path";
 
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -449,7 +450,7 @@ export function ChatPanel({ open, onClose, getSources, sourcesKey = "", page = "
     <>
       <aside data-tour="chat-panel" className="fixed bottom-0 right-0 top-0 z-[70] flex w-full flex-col border-l border-slate-200 bg-white shadow-2xl sm:w-[max(420px,33.333vw)]" role="dialog" aria-label="Discuss with an AI model">
         <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-3">
-          <img src="/omics-ai.png" alt="" className="h-8 w-auto" />
+          <img src={asset("/omics-ai.png")} alt="" className="h-8 w-auto" />
           <div className="min-w-0 flex-1">
             <div className="text-base font-bold text-ink">Omics.AI</div>
             <div className="truncate text-xs text-ink-faint">Discuss your results with an AI model</div>

@@ -2,6 +2,7 @@
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import localFont from "next/font/local";
+import { assetCssVars } from "@/lib/base-path";
 
 // ---- Fonts ----
 // Bundled from app/fonts (variable fonts, SIL OFL), so builds never download from Google Fonts.
@@ -40,7 +41,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrains.variable}`}>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        <style dangerouslySetInnerHTML={{ __html: `:root{${assetCssVars()}}` }} />
+        {children}
+      </body>
     </html>
   );
 }

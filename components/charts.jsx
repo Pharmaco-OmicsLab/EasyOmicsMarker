@@ -2,12 +2,12 @@
 
 // SVG charts for the result and QC pages: ROC and PR curves, importance, SHAP and LIME,
 // QC plots, set comparisons, multi-class and survival charts, and feature-overlap plots.
-// Charts read the journal theme, color overrides and time unit from React contexts.
+// Charts read color overrides and the time unit from React contexts.
 
 import { createContext, useContext, useId, useState } from "react";
 import { predictiveValuesAt } from "@/lib/data";
 
-// ---- Colors and themes ----
+// ---- Colors ----
 // Parses "#rrggbb" into [r, g, b].
 function hexToRgb(h) { const m = /^#?([0-9a-f]{6})$/i.exec(h || ""); if (!m) return [0, 0, 0]; const n = parseInt(m[1], 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 // Blends two hex colors; t = 0 gives `from`, t = 1 gives `to`.
@@ -17,30 +17,8 @@ function mixHex(from, to, t) { const a = hexToRgb(from), b = hexToRgb(to); const
 export const BRAND = "#1E40AF";
 export const ACCENT = "#B45309";
 
-// Color palettes in the style of common journals.
-export const JOURNAL_PALETTES = {
-  generic: ["#4E79A7", "#F28E2B", "#E15759", "#76B7B2", "#59A14F", "#EDC948", "#B07AA1", "#FF9DA7"],
-  nature: ["#E64B35", "#4DBBD5", "#00A087", "#3C5488", "#F39B7F", "#8491B4", "#91D1C2"],
-  jama: ["#374E55", "#DF8F44", "#00A1D5", "#B24745", "#79AF97", "#6A6599", "#80796B"],
-  lancet: ["#00468B", "#ED0000", "#42B540", "#0099B4", "#925E9F", "#FDAF91", "#AD002A"],
-  nejm: ["#BC3C29", "#0072B5", "#E18727", "#20854E", "#7876B1", "#6F99AD", "#FFDC91", "#EE4C97"],
-};
-
-// Journal styles: palette, line width, grid, axis spines, bar edges and italic p.
-export const JOURNAL_THEMES = {
-  generic: { colors: JOURNAL_PALETTES.generic, lineWidth: 1.2, grid: true, despine: false, barEdge: "#ffffff", barEdgeW: 0.5, italicP: false },
-  nature: { colors: JOURNAL_PALETTES.nature, lineWidth: 1.2, grid: false, despine: true, barEdge: "none", barEdgeW: 0, italicP: true },
-  jama: { colors: JOURNAL_PALETTES.jama, lineWidth: 1.0, grid: false, despine: true, barEdge: "#000000", barEdgeW: 0.5, italicP: true },
-  lancet: { colors: JOURNAL_PALETTES.lancet, lineWidth: 1.2, grid: true, despine: true, barEdge: "#00468B", barEdgeW: 0.5, italicP: false },
-  nejm: { colors: JOURNAL_PALETTES.nejm, lineWidth: 1.0, grid: false, despine: true, barEdge: "#000000", barEdgeW: 0.5, italicP: false },
-};
-// Theme for an id, falling back to the generic theme.
-export const themeFor = (id) => JOURNAL_THEMES[id] || JOURNAL_THEMES.generic;
-export const paletteFor = (id) => themeFor(id).colors;
-// Current chart theme, provided by the page.
-export const PaletteCtx = createContext(null);
-const useChartTheme = () => useContext(PaletteCtx);
-const usePalette = () => useContext(PaletteCtx)?.colors ?? null;
+// Default categorical palette.
+export const DEFAULT_PALETTE = ["#4E79A7", "#F28E2B", "#E15759", "#76B7B2", "#59A14F", "#EDC948", "#B07AA1", "#FF9DA7"];
 
 // ---- Shared helpers ----
 // Fixed-size SVG inside a horizontally scrollable wrapper.
@@ -65,7 +43,6 @@ const useHeldOut = () => useContext(HeldOutCtx);
 export const TimeUnitCtx = createContext({ label: "days", abbr: "d" });
 const useTimeUnit = () => useContext(TimeUnitCtx) || { label: "days", abbr: "d" };
 const usePlotColors = () => useContext(PlotColorsCtx);
-const lw = (theme, base) => (theme ? theme.lineWidth * 2 : base);
 
 // p-value as text: three decimals, or "< 0.001".
 export const fmtP = (p) => (p == null || !Number.isFinite(Number(p)) ? "—" : p < 0.001 ? "< 0.001" : Number(p).toFixed(3));
@@ -158,7 +135,6 @@ function interpolateRoc(points, n = 100) {
 // ---- Classification charts ----
 // ROC curve with AUC label, diagonal reference and a ± band (per-point SD, or a fixed band).
 export function RocCurve({ auc, aucSd, title, size = 280, showBand = true, points, titleSize = 13 }) {
-  const theme = useChartTheme();
   const col = usePlotColors()?.[0] ?? BRAND;
   const pad = 40;
   const inner = size - pad * 2;
@@ -179,10 +155,8 @@ export function RocCurve({ auc, aucSd, title, size = 280, showBand = true, point
   return (
     <ChartSvg w={size} h={size}>
 
-      {(!theme || !theme.despine)
-        ? <rect x={pad} y={pad} width={inner} height={inner} fill="none" stroke="#e2e8f0" />
-        : <><line x1={pad} y1={pad} x2={pad} y2={size - pad} stroke="#cbd5e1" /><line x1={pad} y1={size - pad} x2={size - pad} y2={size - pad} stroke="#cbd5e1" /></>}
-      {(!theme || theme.grid) && [0.2, 0.4, 0.6, 0.8].map((g) => (
+      <rect x={pad} y={pad} width={inner} height={inner} fill="none" stroke="#e2e8f0" />
+      {[0.2, 0.4, 0.6, 0.8].map((g) => (
         <g key={g}>
           <line x1={X(g)} y1={pad} x2={X(g)} y2={size - pad} stroke="#f1f5f9" />
           <line x1={pad} y1={Y(g)} x2={size - pad} y2={Y(g)} stroke="#f1f5f9" />
@@ -198,7 +172,7 @@ export function RocCurve({ auc, aucSd, title, size = 280, showBand = true, point
 
       <line x1={X(0)} y1={Y(0)} x2={X(1)} y2={Y(1)} stroke="#cbd5e1" strokeDasharray="4 4" />
       {showBand && <polygon points={band} fill={col} opacity="0.12" />}
-      <polyline points={line} fill="none" stroke={col} strokeWidth={lw(theme, 2.4)} strokeLinejoin="round" strokeLinecap="round">
+      <polyline points={line} fill="none" stroke={col} strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
         <title>{`AUC ${withSd(auc, aucSd, 3)}`}</title>
       </polyline>
 
@@ -229,10 +203,7 @@ export function RocCurve({ auc, aucSd, title, size = 280, showBand = true, point
 
 // Horizontal bars of the top features by importance score.
 export function ImportanceBars({ items, n = 12, color, barW = 320 }) {
-  const theme = useChartTheme();
   const barColor = usePlotColors()?.[0] ?? color ?? ACCENT;
-  const edge = theme && theme.barEdge !== "none" ? theme.barEdge : "none";
-  const edgeW = theme ? theme.barEdgeW : 0;
   const top = items.slice(0, n);
   const max = top[0]?.score || 100;
   const rowH = 28;
@@ -256,7 +227,7 @@ export function ImportanceBars({ items, n = 12, color, barW = 320 }) {
               {f.name}<title>{f.name}</title>
             </text>
             <rect x={barX} y={y - barH / 2} width={barMax} height={barH} rx="3" fill="#f1f5f9" />
-            <rect className="svg-dot" x={barX} y={y - barH / 2} width={bw} height={barH} rx="3" fill={barColor} stroke={edge} strokeWidth={edgeW}>
+            <rect className="svg-dot" x={barX} y={y - barH / 2} width={bw} height={barH} rx="3" fill={barColor}>
               <title>{`${f.name}: ${f.score}`}</title>
             </rect>
             <text x={width - 2} y={y + 4.5} textAnchor="end" fontSize="12" fill="#64748b" className="tnum">
@@ -873,7 +844,6 @@ export function ConfusionMatrix({ matrix, classes, width = 420 }) {
 
 // One ROC curve per class (one-vs-rest) with optional SD bands and a dashed macro-average curve.
 export function MultiRoc({ series, size = 340, showMacro = true, macro = null }) {
-  const theme = useChartTheme();
   const ov = usePlotColors();
   const colOf = (s, i) => ov?.[i] ?? s.color;
   const pad = 38, inner = size - pad * 2;
@@ -904,10 +874,8 @@ export function MultiRoc({ series, size = 340, showMacro = true, macro = null })
   return (
     <div className="w-full">
       <ChartSvg w={svgW} h={size + below}>
-        {(!theme || !theme.despine)
-          ? <rect x={pad} y={pad} width={inner} height={inner} fill="none" stroke="#e2e8f0" />
-          : <><line x1={pad} y1={pad} x2={pad} y2={size - pad} stroke="#cbd5e1" /><line x1={pad} y1={size - pad} x2={size - pad} y2={size - pad} stroke="#cbd5e1" /></>}
-        {(!theme || theme.grid) && [0.2, 0.4, 0.6, 0.8].map((g) => (
+        <rect x={pad} y={pad} width={inner} height={inner} fill="none" stroke="#e2e8f0" />
+        {[0.2, 0.4, 0.6, 0.8].map((g) => (
           <g key={g}>
             <line x1={X(g)} y1={pad} x2={X(g)} y2={size - pad} stroke="#f1f5f9" />
             <line x1={pad} y1={Y(g)} x2={size - pad} y2={Y(g)} stroke="#f1f5f9" />
@@ -927,7 +895,7 @@ export function MultiRoc({ series, size = 340, showMacro = true, macro = null })
         ) : null))}
         {withRoc.map((s, i) => (
           <polyline key={i} points={s.roc.map((p) => `${X(p[0])},${Y(p[1])}`).join(" ")} fill="none"
-            stroke={colOf(s, i)} strokeWidth={lw(theme, 2)} strokeLinejoin="round" opacity="0.9">
+            stroke={colOf(s, i)} strokeWidth="2" strokeLinejoin="round" opacity="0.9">
             <title>{`${s.cls}: AUC ${withSd(s.auc, s.aucSd, 3)}${s.support != null ? ` · n ${s.support}` : ""}`}</title>
           </polyline>
         ))}
@@ -948,7 +916,6 @@ export function MultiRoc({ series, size = 340, showMacro = true, macro = null })
 
 // Precision-recall curve per class with SD bands and a dashed prevalence baseline.
 export function PrCurves({ series, size: size0 = 340 }) {
-  const theme = useChartTheme();
   const ov = usePlotColors();
   const colOf = (s, i) => ov?.[i] ?? s.color;
   const pad = 38;
@@ -978,10 +945,8 @@ export function PrCurves({ series, size: size0 = 340 }) {
   return (
     <div className="w-full">
       <ChartSvg w={Math.max(size, spot ? size : pad + legSz.w + 4)} h={size + below}>
-        {(!theme || !theme.despine)
-          ? <rect x={pad} y={pad} width={inner} height={inner} fill="none" stroke="#e2e8f0" />
-          : <><line x1={pad} y1={pad} x2={pad} y2={size - pad} stroke="#cbd5e1" /><line x1={pad} y1={size - pad} x2={size - pad} y2={size - pad} stroke="#cbd5e1" /></>}
-        {(!theme || theme.grid) && [0.2, 0.4, 0.6, 0.8].map((g) => (
+        <rect x={pad} y={pad} width={inner} height={inner} fill="none" stroke="#e2e8f0" />
+        {[0.2, 0.4, 0.6, 0.8].map((g) => (
           <g key={g}>
             <line x1={X(g)} y1={pad} x2={X(g)} y2={size - pad} stroke="#f1f5f9" />
             <line x1={pad} y1={Y(g)} x2={size - pad} y2={Y(g)} stroke="#f1f5f9" />
@@ -1002,7 +967,7 @@ export function PrCurves({ series, size: size0 = 340 }) {
               <polygon fill={colOf(s, i)} opacity={series.length > 1 ? 0.08 : 0.12}
                 points={[...s.pr.map((p) => `${X(p[0])},${Y(Math.min(1, p[1] + p[2]))}`), ...[...s.pr].reverse().map((p) => `${X(p[0])},${Y(Math.max(0, p[1] - p[2]))}`)].join(" ")} />
             )}
-            <polyline points={s.pr.map((p) => `${X(p[0])},${Y(p[1])}`).join(" ")} fill="none" stroke={colOf(s, i)} strokeWidth={lw(theme, 2.2)} strokeLinejoin="round">
+            <polyline points={s.pr.map((p) => `${X(p[0])},${Y(p[1])}`).join(" ")} fill="none" stroke={colOf(s, i)} strokeWidth="2.2" strokeLinejoin="round">
               <title>{`${s.cls}: AUPRC ${withSd(s.auprc, s.auprcSd, 3)} · prevalence ${(s.baseline * 100).toFixed(0)}%`}</title>
             </polyline>
           </g>
@@ -1075,10 +1040,7 @@ export function PpvNpvCurve({ sens, spec, obsPrev, selPrev = obsPrev, size = 300
 
 // Grouped bars of precision, recall and F1 per class; undefined values are shown as a dash.
 export function ClassMetricBars({ perClass, width = 560 }) {
-  const theme = useChartTheme();
   const ov = usePlotColors();
-  const edge = theme && theme.barEdge !== "none" ? theme.barEdge : "none";
-  const edgeW = theme ? theme.barEdgeW : 0;
   const H = 210, pad = 40, groupW = (width - pad * 2) / perClass.length;
   const yFor = (v) => H - pad - v * (H - pad - 22);
   const METRICS = [["precision", ov?.[0] ?? BRAND], ["recall", ov?.[1] ?? ACCENT], ["f1", ov?.[2] ?? "#059669"]];
@@ -1099,7 +1061,7 @@ export function ClassMetricBars({ perClass, width = 560 }) {
 
                 ? <text key={k} x={x0 + j * bw + (bw - 3) / 2} y={H - pad - 4} textAnchor="middle" fontSize="10" fill="#94a3b8"><title>{`${c.cls} · ${k}: not defined`}</title>–</text>
                 : (
-                <rect key={k} className="svg-dot" x={x0 + j * bw} y={yFor(c[k])} width={bw - 3} height={H - pad - yFor(c[k])} rx="2" fill={col} stroke={edge} strokeWidth={edgeW}>
+                <rect key={k} className="svg-dot" x={x0 + j * bw} y={yFor(c[k])} width={bw - 3} height={H - pad - yFor(c[k])} rx="2" fill={col}>
                   <title>{`${c.cls} · ${k}: ${c[k].toFixed(3)}`}</title>
                 </rect>
               )))}
@@ -1122,7 +1084,6 @@ export function ClassMetricBars({ perClass, width = 560 }) {
 // Kaplan-Meier step curves per risk group with 95% CI bands, censor ticks, median lines,
 // log-rank p and hazard ratio.
 export function KaplanMeier({ groups, logrankP, hrGroup, note = null, horizon = 60, width = 460, ci = true }) {
-  const theme = useChartTheme();
   const tu = useTimeUnit();
   const ov = usePlotColors();
   const gcol = (g, i) => ov?.[i] ?? g.color;
@@ -1193,7 +1154,7 @@ export function KaplanMeier({ groups, logrankP, hrGroup, note = null, horizon = 
         })()}
         {groups.map((g, gi) => (
           <g key={gi}>
-            <path d={step(g.points)} fill="none" stroke={gcol(g, gi)} strokeWidth={lw(theme, 2.2)} />
+            <path d={step(g.points)} fill="none" stroke={gcol(g, gi)} strokeWidth="2.2" />
             {(g.censor || []).map((t, i) => {
               const pt = g.points.reduce((a, p) => (p.t <= t ? p : a), g.points[0]);
               return <line key={i} x1={X(t)} y1={Y(pt.s) - 4} x2={X(t)} y2={Y(pt.s) + 4} stroke={gcol(g, gi)} strokeWidth="1.4" />;
@@ -1326,7 +1287,6 @@ export function FollowupHist({ bins, colors = ["#B45309", "#1E40AF"], horizon = 
 
 // Line over follow-up time for one metric (e.g. time-dependent AUC or Brier score), with an optional reference line.
 export function TimeSeriesLine({ points, yKey, width = 460, color = BRAND, yLabel, xLabel, yMax = 1, refLine, horizon = 60, note, marks = [] }) {
-  const theme = useChartTheme();
   const tu = useTimeUnit();
   xLabel = xLabel || `Time (${tu.label})`;
   const stroke = usePlotColors()?.[0] ?? color;
@@ -1358,7 +1318,7 @@ export function TimeSeriesLine({ points, yKey, width = 460, color = BRAND, yLabe
       <line x1={padL} y1={H - padB} x2={width - padR} y2={H - padB} stroke="#cbd5e1" />
       <line x1={padL} y1={padT} x2={padL} y2={H - padB} stroke="#cbd5e1" />
       {refLine != null && <line x1={padL} y1={Y(refLine)} x2={width - padR} y2={Y(refLine)} stroke="#cbd5e1" strokeDasharray="4 4" />}
-      <path d={line} fill="none" stroke={stroke} strokeWidth={lw(theme, 2.2)} strokeLinejoin="round" />
+      <path d={line} fill="none" stroke={stroke} strokeWidth="2.2" strokeLinejoin="round" />
       {points.map((p, i) => (
         <circle key={i} className="svg-dot" cx={X(p.t)} cy={Y(p[yKey])} r="3" fill={stroke}>
           <title>{`t=${Math.round(p.t)} ${tu.abbr} · ${p[yKey].toFixed(3)}`}</title>
@@ -1393,10 +1353,9 @@ export function survShapColor(pal, k) {
 // one line per top feature, as survshap's plot_mean_abs_shap_values: a risk table (at risk, events,
 // censored at each time tick) under the plot and a legend in SVG. n = number of features shown.
 export function SurvShapLines({ data, n = 10, width = 560 }) {
-  const theme = useChartTheme();
   const tu = useTimeUnit();
   const ov = usePlotColors();
-  const pal = usePalette() || JOURNAL_PALETTES.generic;
+  const pal = DEFAULT_PALETTE;
   const rows = (data?.rows || []).slice(0, n), t = data?.t || [];
   if (!rows.length || !t.length) return null;
   const legendRows = Math.ceil(rows.length / 4);
@@ -1432,7 +1391,7 @@ export function SurvShapLines({ data, n = 10, width = 560 }) {
       <line x1={padL} y1={axisY} x2={width - padR} y2={axisY} stroke="#cbd5e1" />
       <line x1={padL} y1={padT} x2={padL} y2={axisY} stroke="#cbd5e1" />
       {rows.map((r, k) => (
-        <path key={r.name} d={r.v.map((v, i) => `${i ? "L" : "M"}${X(t[i]).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")} fill="none" stroke={col(k)} strokeWidth={lw(theme, 2)} strokeLinejoin="round">
+        <path key={r.name} d={r.v.map((v, i) => `${i ? "L" : "M"}${X(t[i]).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")} fill="none" stroke={col(k)} strokeWidth="2" strokeLinejoin="round">
           <title>{r.name}</title>
         </path>
       ))}

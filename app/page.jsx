@@ -16,13 +16,14 @@ import { ChatPanel } from "@/components/chat-panel";
 import { buildAppGuide, buildAboutApp } from "@/lib/chat-context";
 import { downloadFigure, downloadAssembly, assembleCanvas, figureToCanvas, figureFile, downloadCSV, downloadZip, saveBlob, toCSV, FigureTooLargeError, PanelTooTallError, MAX_PANEL_IN, MAX_SPAN_ROWS, panelLabel, smartLayout } from "@/lib/export";
 import { withContents, mdToHtml, mdToPdfBlob } from "@/lib/report";
+import { asset } from "@/lib/base-path";
 import {
   Button, LoadingButton, Card, Field, Select, ChoiceCard, Toggle, Tile, StatChip, InfoTip, SegTabs, FolderTabs, RangeSlider,
 } from "@/components/ui";
 import {
   RocCurve, ImportanceBars, ShapBeeswarm, SurvShapLines, survShapColor, ShapClassBars, ShapMeanBars, SHAP_ROWS, LimeExplanation, GroupedBoxplot, Venn, AucDist, PcaPlot, DensityLines, SampleBoxplots, ClassBalanceSvg,
   PrCurves, MultiRoc, ClassMetricBars, PpvNpvCurve, ConfusionMatrix, KaplanMeier, TimeSeriesLine, HazardForest,
-  PaletteCtx, PlotColorsCtx, TimeUnitCtx, HeldOutCtx, JOURNAL_PALETTES, BRAND, ACCENT, VENN_COLORS, SHAP_HIGH, SHAP_LOW
+  PlotColorsCtx, TimeUnitCtx, HeldOutCtx, DEFAULT_PALETTE, BRAND, ACCENT, VENN_COLORS, SHAP_HIGH, SHAP_LOW
 } from "@/components/charts";
 import {
   MODELS, MODES, TASKS, MODELS_SURV, TUNE_PARAMS_SURV, FEATURE_MODES, NONCONT_DEFAULT, byCardOrder,
@@ -623,7 +624,7 @@ function AiLauncher({ onOpen, view }) {
         className="group pointer-events-auto relative block rounded-2xl outline-none transition-transform duration-200 hover:scale-105 focus-visible:ring-4 focus-visible:ring-cyan-300/60">
         {!seen && <span aria-hidden="true" className="absolute right-1 top-1 h-3 w-3 animate-ping rounded-full bg-cyan-400 motion-reduce:animate-none" />}
         {!seen && <span aria-hidden="true" className="absolute right-1 top-1 h-3 w-3 rounded-full bg-cyan-400" />}
-        <img src="/omics-ai.png" alt="" width={AI_W} height={AI_H} draggable="false" className="block select-none drop-shadow-[0_8px_16px_rgba(30,64,175,0.28)]" style={{ width: AI_W, height: AI_H }} />
+        <img src={asset("/omics-ai.png")} alt="" width={AI_W} height={AI_H} draggable="false" className="block select-none drop-shadow-[0_8px_16px_rgba(30,64,175,0.28)]" style={{ width: AI_W, height: AI_H }} />
         <span role="tooltip" className={`pointer-events-none absolute whitespace-nowrap rounded-full bg-slate-900 px-3.5 py-1.5 text-sm font-semibold text-white opacity-0 shadow-lg transition duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 ${pos ? "right-0 top-full mt-2 -translate-y-1 group-hover:translate-y-0 group-focus-visible:translate-y-0" : "right-full top-1/2 mr-3 -translate-y-1/2 translate-x-2 group-hover:translate-x-0 group-focus-visible:translate-x-0"}`}>
           Ask Omics.AI about your results
         </span>
@@ -650,7 +651,7 @@ function Header({ onRestart, onLanding, navOpen, onToggleNav, onTutorial, dark, 
           <button onClick={onLanding} data-tour="logo" title="Start over: back to the landing page" aria-label="Start over: back to the landing page"
             className="flex items-center gap-2.5 rounded-lg px-1 py-0.5 transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50">
             <span className="grid h-7 w-7 place-items-center">
-              <img src="/logo.png" alt="Pharmaco-Omics Lab" className="h-full w-full object-contain" />
+              <img src={asset("/logo.png")} alt="Pharmaco-Omics Lab" className="h-full w-full object-contain" />
             </span>
             <div className="flex items-baseline gap-2.5">
               <span className="font-display text-[17px] font-bold tracking-tight text-white">EasyOmicsMarker</span>
@@ -828,7 +829,7 @@ function Splash({ onStart }) {
     <div className="fluid-bg fixed inset-0 z-50 flex items-center overflow-hidden px-6 py-10 sm:px-12 lg:px-20">
       <div className="landing-copy relative z-10 w-full max-w-2xl text-left">
         <span className="landing-logo mb-7 flex h-28 w-28 items-center justify-center sm:h-32 sm:w-32">
-          <img src="/logo.png" alt="Pharmaco-Omics Lab" className="h-full w-auto object-contain drop-shadow-[0_8px_22px_rgba(0,0,0,0.35)]" />
+          <img src={asset("/logo.png")} alt="Pharmaco-Omics Lab" className="h-full w-auto object-contain drop-shadow-[0_8px_22px_rgba(0,0,0,0.35)]" />
         </span>
         <h1 className="landing-title min-h-[1.15em] bg-gradient-to-r from-cyan-100 via-sky-300 to-brand-500 bg-clip-text text-5xl font-bold tracking-tight text-transparent drop-shadow-[0_4px_18px_rgba(0,0,0,0.45)] sm:text-6xl"><TypewriterText text="EasyOmicsMarker" /></h1>
         <p className="landing-subtitle mt-5 max-w-xl text-xl leading-relaxed text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] sm:text-2xl">
@@ -867,7 +868,7 @@ function AboutDialog({ open, onClose }) {
       <div role="dialog" aria-modal="true" aria-label="About EasyOmicsMarker" onClick={(e) => e.stopPropagation()}
         className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl">
         <div className="flex items-start gap-3">
-          <img src="/logo.png" alt="" className="h-12 w-12 shrink-0 object-contain" />
+          <img src={asset("/logo.png")} alt="" className="h-12 w-12 shrink-0 object-contain" />
           <div className="min-w-0 flex-1">
             <div className="font-display text-lg font-bold text-ink">EasyOmicsMarker</div>
             <div className="text-sm text-ink-faint">Version {APP_VERSION}</div>
@@ -895,7 +896,7 @@ function AboutDialog({ open, onClose }) {
 function Footer() {
   return (
     <footer className="flex flex-col items-center gap-10 border-t-2 border-[#5eead4] bg-[#0f1f35] px-6 py-10 text-center text-[#cbd5e1] sm:flex-row sm:justify-center sm:gap-12 sm:text-left">
-      <img src="/logo.png" alt="Pharmaco-Omics Lab" className="h-[7.2rem] w-auto object-contain" />
+      <img src={asset("/logo.png")} alt="Pharmaco-Omics Lab" className="h-[7.2rem] w-auto object-contain" />
       <div>
         <h4 className="mb-1 text-lg font-bold text-white">
           <a href="https://pharmacoomics.com/" target="_blank" rel="noopener noreferrer"
@@ -1372,7 +1373,7 @@ function StepData({ cfg, set, ex, onBack, onNext }) {
         <div className="min-w-0 flex-1 text-sm text-ink-soft">
           <span className="font-semibold text-ink">Not sure about the file format?</span> Download a small sample CSV to see the expected layout{cfg.task === "survival" ? " (time + event columns)" : ""}.
         </div>
-        <a href={cfg.task === "survival" ? "/template_survival.csv" : "/template.csv"}
+        <a href={asset(cfg.task === "survival" ? "/template_survival.csv" : "/template.csv")}
           download={cfg.task === "survival" ? "easyomicsmarker_survival_sample.csv" : "easyomicsmarker_sample_data.csv"} data-tour="sample-data"
           className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-brand bg-white px-3.5 py-2 text-sm font-semibold text-brand-700 shadow-sm hover:bg-brand-50">
           <FileDown size={16} /> Download sample data
@@ -4692,7 +4693,7 @@ const slug = (s) => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/
 // Fetches the app icon as a data URL for embedding in reports ("" on failure).
 async function appIconDataUrl() {
   try {
-    const res = await fetch("/icon.png");
+    const res = await fetch(asset("/icon.png"));
     if (!res.ok) return "";
     const blob = await res.blob();
     return await new Promise((resolve) => {
@@ -5082,7 +5083,7 @@ function survivalFigures(cfg, sv) {
   sv.models.forEach((m) => (m.importance || []).length && add(`imp_${m.id}`, `Importance - ${m.name}`, <ImportanceBars items={m.importance} n={viewN(cfg, "imp", cfg.topK || 12)} />, "imp", "Feature importance", m.name, barSlot(ACCENT)));
   if (cfg.shap) sv.models.forEach((m) => (m.shap || [])[0]?.mean_abs != null && add(`shapbar_${m.id}`, `SHAP importance · ${m.name}`, <ShapMeanBars rows={m.shap.slice(0, explainN(cfg, 1e9))} label={`Mean |SHAP value| (${shapUnit("survival", m.id)})`} />, "shap", "SHAP feature importance", m.name, barSlot(ACCENT)));
   if (cfg.shap) sv.models.forEach((m) => (m.shap || []).length && add(`shap_${m.id}`, `SHAP · ${m.name}`, <ShapBeeswarm rows={(m.shap || []).slice(0, explainN(cfg, 1e9))} unit={shapUnit("survival", m.id)} />, "shap", "SHAP beeswarms", m.name, shapSlots));
-  if (cfg.shap) sv.models.forEach((m) => m.survshap?.rows?.length && add(`survshap_${m.id}`, `SurvSHAP(t) · ${m.name}`, <SurvShapLines data={m.survshap} n={explainN(cfg, 1e9)} />, "shap", "SurvSHAP(t)", m.name, m.survshap.rows.slice(0, explainN(cfg, 1e9)).map((r, k) => ({ label: r.name, def: survShapColor(JOURNAL_PALETTES.generic, k) }))));
+  if (cfg.shap) sv.models.forEach((m) => m.survshap?.rows?.length && add(`survshap_${m.id}`, `SurvSHAP(t) · ${m.name}`, <SurvShapLines data={m.survshap} n={explainN(cfg, 1e9)} />, "shap", "SurvSHAP(t)", m.name, m.survshap.rows.slice(0, explainN(cfg, 1e9)).map((r, k) => ({ label: r.name, def: survShapColor(DEFAULT_PALETTE, k) }))));
   if (cfg.mode === "compare_models" && sv.models.length >= 2) {
     const { tops } = consensusOf(sv.models, viewN(cfg, "imp", defaultConsensusN(sv.models)), consensusVoteThreshold(cfg, sv.models.length));
     const upsetFig = () => add("upset", "Consensus overlap (UpSet)", <Venn tops={tops} labels={sv.models.map((m) => m.name)} kind="upset" />, "other", consensusTitle(sv.models.length), undefined, vennSlots(sv.models.map((m) => m.name)));
@@ -5603,38 +5604,6 @@ const bayesBudget = (cfg, id) => (id === "bayes"
 // Number with `d` decimals, or null when missing.
 const safeFixed = (v, d = 3) => (v == null || Number.isNaN(Number(v)) ? null : Number(v).toFixed(d));
 const pText = (p) => (p == null ? "not available" : p < 0.001 ? "<0.001" : p.toFixed(3));
-
-// Number and p-value formatters following a journal's style (e.g. Lancet mid-dot decimals, JAMA p values).
-function makeJournalFmt(journalGuide) {
-  const lancet = journalGuide === "lancet";
-  const jama = journalGuide === "jama";
-  const nejm = journalGuide === "nejm";
-
-  const pLab = (jama || journalGuide === "nature") ? "*P*" : "p";
-  const dot = (s) => (lancet ? String(s).replace(/\./g, "·") : String(s));
-  const num = (x, d = 3) => (x == null || Number.isNaN(Number(x)) ? "NA" : dot(Number(x).toFixed(d)));
-
-  const pv = (p) => {
-    if (p == null || Number.isNaN(Number(p))) return "NA";
-    p = Number(p);
-
-    if (lancet) return p < 0.0001 ? "<0·0001" : Number(p).toFixed(4).replace(".", "·");
-
-    if (jama) {
-      if (p > 0.99) return ">.99";
-      if (p < 0.001) return "<.001";
-      return (p < 0.01 ? p.toFixed(3) : p.toFixed(2)).replace(/^0/, "");
-    }
-
-    if (nejm) {
-      if (p < 0.001) return "<0.001";
-      return p < 0.01 ? p.toFixed(3) : p.toFixed(2);
-    }
-
-    return p < 0.001 ? "<0.001" : p.toFixed(3);
-  };
-  return { num, pv, dot, pLab };
-}
 
 // Methods sentence describing the cross-validation design.
 function reportValidationSentence(cfg) {
@@ -6189,7 +6158,7 @@ function reportMethodsParagraphs(cfg, res, setCmp, ex, taskData = {}) {
 // ---- Journal guidance ----
 
 // General manuscript conventions (length, abstract, figures, statistics style) used by the report guide.
-function reportJournalProfile(journalGuide) {
+function reportJournalProfile() {
   return {
     name: "General biomedical journal",
     positioning: "This section follows a general IMRaD structure (Introduction, Methods, Results, and Discussion) based on the International Committee of Medical Journal Editors (ICMJE) Recommendations, incorporating the prediction-model items of TRIPOD+AI. It is not specific to one journal, so adapt it to the instructions for authors of your target journal.",
@@ -6206,7 +6175,7 @@ function reportJournalProfile(journalGuide) {
 }
 
 // Section-by-section general manuscript template: [section, what to write, source].
-function reportJournalTemplateRows(journalGuide) {
+function reportJournalTemplateRows() {
   return [
     ["Title page", "Write a descriptive predictive-model title naming the condition, data type, and intended use.", "Author provided"],
     ["Abstract", "Background or objective. Methods. Results. Conclusions. Add the primary endpoint, validation design, best model, and author-written headline result.", "Methods narrative, exported plots, and author-written Results"],
@@ -6221,8 +6190,8 @@ function reportJournalTemplateRows(journalGuide) {
 }
 
 // Submission-readiness checklist rows for a journal.
-function reportJournalChecklistRows(journalGuide) {
-  const profile = reportJournalProfile(journalGuide);
+function reportJournalChecklistRows() {
+  const profile = reportJournalProfile();
   return [
     ["Manuscript-readiness", "The Methods narrative has been copied into the correct manuscript section, and the Results section has been written by the author from the exported plots and tables.", "Author"],
     ["Dataset context", "Study design, sample source, inclusion criteria, exclusion criteria, and endpoint definition have been added from the study record.", "Author"],
@@ -6235,8 +6204,8 @@ function reportJournalChecklistRows(journalGuide) {
 }
 
 // Manuscript sections for a journal, with the generated methods text inserted into the Methods section.
-function reportJournalDraftSections(journalGuide) {
-  return reportJournalTemplateRows(journalGuide).map(([section, template]) => {
+function reportJournalDraftSections() {
+  return reportJournalTemplateRows().map(([section, template]) => {
     let body = template;
     if (/method/i.test(section)) {
 
@@ -6247,8 +6216,8 @@ function reportJournalDraftSections(journalGuide) {
 }
 
 // Table mapping report content to the manuscript sections where it belongs.
-function reportJournalAssemblyRows(cfg, journalGuide = "generic") {
-  const profile = reportJournalProfile(journalGuide);
+function reportJournalAssemblyRows(cfg) {
+  const profile = reportJournalProfile();
   const performanceLabel = cfg.task === "survival"
     ? "C-index, integrated Brier score, time-dependent AUC, and risk-group plots"
     : cfg.task === "multiclass"
@@ -6768,8 +6737,6 @@ function reportSelectedParams(cfg, mName) {
 // Builds the full Markdown reproducibility report: steps, settings, methods text, journal guidance, software and results tables.
 function reproReport(cfg, res, setCmp, ex, taskData = {}) {
   const { mc, sv } = taskData;
-  const journalGuide = taskData.journalGuide || "generic";
-  const jf = makeJournalFmt(journalGuide);
   const now = new Date();
   const expl = [cfg.shap && "SHAP", limeOn(cfg) && "LIME"].filter(Boolean).join(" + ") || "none";
   const nc = cfg.noncont || [];
@@ -6811,11 +6778,11 @@ function reproReport(cfg, res, setCmp, ex, taskData = {}) {
   const L = [];
   const row = (k, v) => L.push(`| ${k} | ${v} |`);
   const methodParagraphs = reportMethodsParagraphs(cfg, res, setCmp, ex, { mc, sv, ntCmp: taskData.ntCmp, cutoff: taskData.cutoff });
-  const manuscriptRows = reportJournalAssemblyRows(cfg, journalGuide);
-  const journalTemplateRows = reportJournalTemplateRows(journalGuide);
-  const journalChecklistRows = reportJournalChecklistRows(journalGuide);
-  const journalProfile = reportJournalProfile(journalGuide);
-  const journalDraftSections = reportJournalDraftSections(journalGuide, { methodParagraphs, taskName, targetDesc, modelNames, datasetName: cfg.datasetName });
+  const manuscriptRows = reportJournalAssemblyRows(cfg);
+  const journalTemplateRows = reportJournalTemplateRows();
+  const journalChecklistRows = reportJournalChecklistRows();
+  const journalProfile = reportJournalProfile();
+  const journalDraftSections = reportJournalDraftSections();
 
   L.push(`# ${APP_NAME} Modeling Report`, "");
   L.push(`Generated: ${now.toLocaleString()}  (${now.toISOString()})`, "");
@@ -7162,7 +7129,6 @@ function exportTourSteps(cfg, nCsvs, setMode = () => {}) {
 
 // Export page: figures (single or assembled), CSV tables and the analysis report.
 function ExportPage({ cfg: baseCfg, cutoff, onBack, onRestart, tourOpen, onCloseTour }) {
-  const journalGuide = "generic";
   const [exportWarning, setExportWarning] = useState(null);
 
   const syncCtx = useContext(ViewSyncCtx);
@@ -7294,7 +7260,7 @@ function ExportPage({ cfg: baseCfg, cutoff, onBack, onRestart, tourOpen, onClose
   };
   const buildReportMd = async () => {
     const figuresMd = await reportFiguresMarkdown();
-    return withContents(reproReport(cfg, res, setCmp, ex, { mc, sv, ntCmp, raw, journalGuide, cutoff, figuresMd }));
+    return withContents(reproReport(cfg, res, setCmp, ex, { mc, sv, ntCmp, raw, cutoff, figuresMd }));
   };
   const dlReportHtml = async () => saveBlob(
     new Blob([mdToHtml(await buildReportMd(), reportTitle, { favicon: await appIconDataUrl() })], { type: "text/html;charset=utf-8" }), `${reportBase}.html`);
@@ -7501,7 +7467,7 @@ function ExportPage({ cfg: baseCfg, cutoff, onBack, onRestart, tourOpen, onClose
       } catch (e) { if (!cancelled) { setPreview(null); setPreviewErr(e instanceof PanelTooTallError ? tooTallMsg(e) : e instanceof FigureTooLargeError ? tooLargeMsg(e) : "Could not draw the preview."); } }
     }, 600);
     return () => { cancelled = true; clearTimeout(t); };
-  }, [mode, asm, figSt, figs, panelOrder, journalGuide]);
+  }, [mode, asm, figSt, figs, panelOrder]);
 
   const ModeCard = ({ v, icon, title, desc }) => (
     <button onClick={() => setMode(v)}
@@ -7517,7 +7483,7 @@ function ExportPage({ cfg: baseCfg, cutoff, onBack, onRestart, tourOpen, onClose
   const exportTour = useMemo(() => exportTourSteps(cfg, csvs.length, setMode), [csvs.length, cfg]);
 
   return (
-    <PaletteCtx.Provider value={null}>
+    <>
     <div className="mx-auto max-w-5xl">
       <Button variant="ghost" size="sm" onClick={onBack} className="mb-3"><ArrowLeft size={14} /> Back to results</Button>
       <h2 className="text-2xl font-bold text-ink">Export figures &amp; data</h2>
@@ -7736,7 +7702,7 @@ function ExportPage({ cfg: baseCfg, cutoff, onBack, onRestart, tourOpen, onClose
       </WarningDialog>
       <Tour steps={exportTour} open={tourOpen} onClose={onCloseTour} />
     </div>
-    </PaletteCtx.Provider>
+    </>
   );
 }
 

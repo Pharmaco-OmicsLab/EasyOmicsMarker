@@ -196,7 +196,7 @@ input[type="range"]:active::-moz-range-thumb {
 .fluid-bg::before {
   z-index: 0;
   inset: -3%;
-  background: url("/landing-cgu-dsc-3851.jpg") center / cover no-repeat;
+  background: var(--asset-landing) center / cover no-repeat;
   transform: scale(1);
   transform-origin: 62% 58%;
   animation: campusDrift 24s ease-in-out infinite alternate;
@@ -555,40 +555,39 @@ input[type="range"]:active::-moz-range-thumb {
 }
 /* ---- Custom cursors ---- */
 /* Blue hand cursors (pointer, not allowed, grab, grabbing) as 32 px PNGs for 1x, 1.25x, 1.5x, 2x
-   and 3x screens, so the cursor stays sharp at every screen density and Windows scaling. 1.5x and
-   up are reduced from the artwork (scripts/make_cursors_from_art.py); 1x and 1.25x are
-   pixel-aligned drawings of the same hands (scripts/make_cursors.mjs).
+   and 3x screens, so the cursor stays sharp at every screen density and Windows scaling.
+   The image URLs are CSS variables set in app/layout.jsx, so they follow the base path.
    Standard cursors are the fallback. */
 .cursor-grab-blue {
-  cursor: url("/cursors/grab.png") 16 16, grab;
-  cursor: -webkit-image-set(url("/cursors/grab.png") 1x, url("/cursors/grab@1.25x.png") 1.25x, url("/cursors/grab@1.5x.png") 1.5x, url("/cursors/grab@2x.png") 2x, url("/cursors/grab@3x.png") 3x) 16 16, grab;
-  cursor: image-set(url("/cursors/grab.png") 1x, url("/cursors/grab@1.25x.png") 1.25x, url("/cursors/grab@1.5x.png") 1.5x, url("/cursors/grab@2x.png") 2x, url("/cursors/grab@3x.png") 3x) 16 16, grab;
+  cursor: var(--cursor-grab-1) 16 16, grab;
+  cursor: -webkit-image-set(var(--cursor-grab-1) 1x, var(--cursor-grab-125) 1.25x, var(--cursor-grab-15) 1.5x, var(--cursor-grab-2) 2x, var(--cursor-grab-3) 3x) 16 16, grab;
+  cursor: image-set(var(--cursor-grab-1) 1x, var(--cursor-grab-125) 1.25x, var(--cursor-grab-15) 1.5x, var(--cursor-grab-2) 2x, var(--cursor-grab-3) 3x) 16 16, grab;
 }
 .cursor-grabbing-blue {
-  cursor: url("/cursors/grabbing.png") 16 16, grabbing;
-  cursor: -webkit-image-set(url("/cursors/grabbing.png") 1x, url("/cursors/grabbing@1.25x.png") 1.25x, url("/cursors/grabbing@1.5x.png") 1.5x, url("/cursors/grabbing@2x.png") 2x, url("/cursors/grabbing@3x.png") 3x) 16 16, grabbing;
-  cursor: image-set(url("/cursors/grabbing.png") 1x, url("/cursors/grabbing@1.25x.png") 1.25x, url("/cursors/grabbing@1.5x.png") 1.5x, url("/cursors/grabbing@2x.png") 2x, url("/cursors/grabbing@3x.png") 3x) 16 16, grabbing;
+  cursor: var(--cursor-grabbing-1) 16 16, grabbing;
+  cursor: -webkit-image-set(var(--cursor-grabbing-1) 1x, var(--cursor-grabbing-125) 1.25x, var(--cursor-grabbing-15) 1.5x, var(--cursor-grabbing-2) 2x, var(--cursor-grabbing-3) 3x) 16 16, grabbing;
+  cursor: image-set(var(--cursor-grabbing-1) 1x, var(--cursor-grabbing-125) 1.25x, var(--cursor-grabbing-15) 1.5x, var(--cursor-grabbing-2) 2x, var(--cursor-grabbing-3) 3x) 16 16, grabbing;
 }
 :is(a[href], button, [role="button"], [role="option"], [role="tab"], summary, label, select,
     input[type="checkbox"], input[type="radio"], input[type="range"], input[type="file"], .cursor-pointer):not(:disabled):not([aria-disabled="true"]) {
-  cursor: url("/cursors/pointer.png") 12 1, pointer;
-  cursor: -webkit-image-set(url("/cursors/pointer.png") 1x, url("/cursors/pointer@1.25x.png") 1.25x, url("/cursors/pointer@1.5x.png") 1.5x, url("/cursors/pointer@2x.png") 2x, url("/cursors/pointer@3x.png") 3x) 12 1, pointer;
-  cursor: image-set(url("/cursors/pointer.png") 1x, url("/cursors/pointer@1.25x.png") 1.25x, url("/cursors/pointer@1.5x.png") 1.5x, url("/cursors/pointer@2x.png") 2x, url("/cursors/pointer@3x.png") 3x) 12 1, pointer;
+  cursor: var(--cursor-pointer-1) 12 1, pointer;
+  cursor: -webkit-image-set(var(--cursor-pointer-1) 1x, var(--cursor-pointer-125) 1.25x, var(--cursor-pointer-15) 1.5x, var(--cursor-pointer-2) 2x, var(--cursor-pointer-3) 3x) 12 1, pointer;
+  cursor: image-set(var(--cursor-pointer-1) 1x, var(--cursor-pointer-125) 1.25x, var(--cursor-pointer-15) 1.5x, var(--cursor-pointer-2) 2x, var(--cursor-pointer-3) 3x) 12 1, pointer;
 }
 :is(a[href], button, [role="button"], [role="option"], [role="tab"], summary, label, select,
     input, textarea, .cursor-pointer):is(:disabled, [aria-disabled="true"]),
 .cursor-not-allowed {
-  cursor: url("/cursors/not-allowed.png") 12 1, not-allowed;
-  cursor: -webkit-image-set(url("/cursors/not-allowed.png") 1x, url("/cursors/not-allowed@1.25x.png") 1.25x, url("/cursors/not-allowed@1.5x.png") 1.5x, url("/cursors/not-allowed@2x.png") 2x, url("/cursors/not-allowed@3x.png") 3x) 12 1, not-allowed;
-  cursor: image-set(url("/cursors/not-allowed.png") 1x, url("/cursors/not-allowed@1.25x.png") 1.25x, url("/cursors/not-allowed@1.5x.png") 1.5x, url("/cursors/not-allowed@2x.png") 2x, url("/cursors/not-allowed@3x.png") 3x) 12 1, not-allowed;
+  cursor: var(--cursor-not-allowed-1) 12 1, not-allowed;
+  cursor: -webkit-image-set(var(--cursor-not-allowed-1) 1x, var(--cursor-not-allowed-125) 1.25x, var(--cursor-not-allowed-15) 1.5x, var(--cursor-not-allowed-2) 2x, var(--cursor-not-allowed-3) 3x) 12 1, not-allowed;
+  cursor: image-set(var(--cursor-not-allowed-1) 1x, var(--cursor-not-allowed-125) 1.25x, var(--cursor-not-allowed-15) 1.5x, var(--cursor-not-allowed-2) 2x, var(--cursor-not-allowed-3) 3x) 12 1, not-allowed;
 }
 /* Text cursor for text inputs. */
 :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"]), textarea):not(:disabled) { cursor: text; }
 /* Grabbing cursor everywhere while rows are dragged. */
 body.dragging-rows, body.dragging-rows * {
-  cursor: url("/cursors/grabbing.png") 16 16, grabbing !important;
-  cursor: -webkit-image-set(url("/cursors/grabbing.png") 1x, url("/cursors/grabbing@1.25x.png") 1.25x, url("/cursors/grabbing@1.5x.png") 1.5x, url("/cursors/grabbing@2x.png") 2x, url("/cursors/grabbing@3x.png") 3x) 16 16, grabbing !important;
-  cursor: image-set(url("/cursors/grabbing.png") 1x, url("/cursors/grabbing@1.25x.png") 1.25x, url("/cursors/grabbing@1.5x.png") 1.5x, url("/cursors/grabbing@2x.png") 2x, url("/cursors/grabbing@3x.png") 3x) 16 16, grabbing !important;
+  cursor: var(--cursor-grabbing-1) 16 16, grabbing !important;
+  cursor: -webkit-image-set(var(--cursor-grabbing-1) 1x, var(--cursor-grabbing-125) 1.25x, var(--cursor-grabbing-15) 1.5x, var(--cursor-grabbing-2) 2x, var(--cursor-grabbing-3) 3x) 16 16, grabbing !important;
+  cursor: image-set(var(--cursor-grabbing-1) 1x, var(--cursor-grabbing-125) 1.25x, var(--cursor-grabbing-15) 1.5x, var(--cursor-grabbing-2) 2x, var(--cursor-grabbing-3) 3x) 16 16, grabbing !important;
   user-select: none !important;
 }
 /* Floating chip that follows the pointer while dragging an ID column. */

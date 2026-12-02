@@ -1,13 +1,13 @@
 <div align="center">
 
-<a href="https://easyomicsmarker.vercel.app"><img src="assets/banner.svg" alt="EasyOmicsMarker" width="100%"></a>
+<a href="https://easyverse.app/easyomicsmarker"><img src="assets/banner.svg" alt="EasyOmicsMarker" width="100%"></a>
 
 ### Machine learning for omics biomarkers, without writing code.
 
 Find, validate, and explain biomarkers from your omics data in a few clicks.<br>
 Everything runs in your browser, so your data never leaves your computer.
 
-<a href="https://easyomicsmarker.vercel.app"><img src="https://img.shields.io/badge/▶%20Run%20EasyOmicsMarker-Open%20the%20web%20app-1E40AF?style=for-the-badge" alt="Run EasyOmicsMarker in your browser" height="40"></a>
+<a href="https://easyverse.app/easyomicsmarker"><img src="https://img.shields.io/badge/▶%20Run%20EasyOmicsMarker-Open%20the%20web%20app-1E40AF?style=for-the-badge" alt="Run EasyOmicsMarker in your browser" height="40"></a>
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-1E40AF.svg)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-14.2-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
@@ -15,7 +15,7 @@ Everything runs in your browser, so your data never leaves your computer.
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 
-[**Web app**](https://easyomicsmarker.vercel.app) · [Quick start](#quick-start) · [User guide](#user-guide) · [AI assistant](#omicsai-assistant) · [FAQ](#faq) · [Citation](#citation)
+[**Web app**](https://easyverse.app/easyomicsmarker) · [Quick start](#quick-start) · [User guide](#user-guide) · [AI assistant](#omicsai-assistant) · [FAQ](#faq) · [Citation](#citation)
 
 </div>
 
@@ -96,7 +96,7 @@ Test a consensus or a selected panel on an independent dataset in a new run.
 Discuss your results with the AI model of your choice, using your own key. Patient-level data are never sent to cloud AI.
 
 **📄 Publication-ready output**<br>
-Journal-style figures (Nature, JAMA, Lancet, NEJM), assembled figure panels, CSV tables, and an auto-written methods and results report.
+Figures at 300 or 600 DPI, assembled figure panels, CSV tables, and an auto-written methods and results report.
 
 **🎓 Guided from start to finish**<br>
 A tutorial on every page, plain-language hints, and warnings when a setting may mislead.
@@ -175,7 +175,7 @@ EasyOmicsMarker compared with existing tools for omics biomarker analysis:
 
 ### Use the web app
 
-1. Open **[easyomicsmarker.vercel.app](https://easyomicsmarker.vercel.app)** in a recent version of Chrome, Edge, Firefox, or Safari.
+1. Open **[easyverse.app/easyomicsmarker](https://easyverse.app/easyomicsmarker)** in a recent version of Chrome, Edge, Firefox, or Safari.
 2. Click **Run Analysis**.
 3. Follow the steps in the sidebar. Click **Tutorial** at the top right at any time for a walkthrough of the page you are on.
 
@@ -196,7 +196,7 @@ If you prefer not to use our hosted web app, for example, on a network without i
 **Requirements:** [Node.js](https://nodejs.org/) 18 or later and [Git](https://git-scm.com/).
 
 ```bash
-git clone https://github.com/datalegacy/EasyOmicsMarker.git
+git clone https://github.com/Pharmaco-OmicsLab/EasyOmicsMarker.git
 cd EasyOmicsMarker
 npm install
 npm run dev
