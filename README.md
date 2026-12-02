@@ -533,7 +533,7 @@ A manuscript describing EasyOmicsMarker is in preparation. Until it is published
 ```bibtex
 @software{easyomicsmarker2026,
   title  = {EasyOmicsMarker: a no-code web application for omics biomarker discovery and validation},
-  author = {Le, Hoang Bach Dat and Long, Nguyen Phuoc},
+  author = {Dat, Le Hoang Bach and Kien, Doan Trung and Long, Nguyen Phuoc},
   year   = {2026},
   version = {1.0.0},
   url    = {https://github.com/Pharmaco-OmicsLab/EasyOmicsMarker}
