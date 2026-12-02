@@ -167,8 +167,6 @@ EasyOmicsMarker compared with existing tools for omics biomarker analysis:
 </tbody>
 </table>
 
-<sub>AI: artificial intelligence, CV: cross-validation, QC: quality control.</sub>
-
 ---
 
 ## Quick start
