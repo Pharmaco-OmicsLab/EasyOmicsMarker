@@ -339,9 +339,6 @@ The assistant uses **your own API key**. Your questions go straight from your br
 > [!IMPORTANT]
 > A ChatGPT Plus or Claude Pro subscription does **not** include API access. API keys are billed separately by each provider.
 
-> [!WARNING]
-> Free models on OpenRouter and the free tier of Google AI Studio may use your prompts to improve their products. Do not use them for confidential data.
-
 ### Adding your API key
 
 1. Open Omics.AI and click **Model and API key**.
