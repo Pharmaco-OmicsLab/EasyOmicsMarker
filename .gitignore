@@ -1,0 +1,21 @@
+/node_modules
+/.next
+/out
+/build
+.DS_Store
+*.pem
+npm-debug.log*
+.env*.local
+.vercel
+
+.vercel
+
+# generated from python/ml_pipeline.py by `npm run sync-py` (predev / prebuild)
+/public/py/ml_pipeline.py
+catboost_info/
+
+.env*
+
+# Python bytecode
+__pycache__/
+*.pyc

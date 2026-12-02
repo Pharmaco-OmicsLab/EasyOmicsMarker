@@ -1,0 +1,609 @@
+/* Global styles: Tailwind layers, base page styles, dark theme overrides, form controls,
+   landing page, chart and page animations, and custom cursors. */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Base ---- */
+/* Page background and brand color tokens. */
+:root {
+  --bg: #f6f8fc;
+  --brand: #1e40af;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+/* Soft blue glow at the top of the page. */
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -200px, #eaf0ff 0%, rgba(234, 240, 255, 0) 60%),
+    var(--bg);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---- Dark theme ---- */
+/* Enabled by data-theme="dark" on <html>; remaps the Tailwind colors used in the app. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1220;
+}
+:root[data-theme="dark"] body {
+  background: radial-gradient(1200px 600px at 50% -200px, #16203a 0%, rgba(22, 32, 58, 0) 60%), var(--bg);
+  color: #e2e8f0;
+}
+:root[data-theme="dark"] .bg-white { background-color: #111a2e !important; }
+:root[data-theme="dark"] .bg-white\/70,
+:root[data-theme="dark"] .bg-white\/85 { background-color: rgba(17, 26, 46, 0.85) !important; }
+:root[data-theme="dark"] .bg-slate-50,
+:root[data-theme="dark"] .bg-slate-50\/60,
+:root[data-theme="dark"] .bg-slate-50\/70 { background-color: #0f1729 !important; }
+:root[data-theme="dark"] .bg-slate-100,
+:root[data-theme="dark"] .bg-slate-200 { background-color: #1b2740 !important; }
+:root[data-theme="dark"] .bg-brand-50,
+:root[data-theme="dark"] .bg-brand-50\/60,
+:root[data-theme="dark"] .bg-brand-50\/70 { background-color: rgba(47, 95, 208, 0.14) !important; }
+:root[data-theme="dark"] .bg-amber-50 { background-color: rgba(180, 83, 9, 0.16) !important; }
+:root[data-theme="dark"] .text-ink { color: #e5e7eb !important; }
+:root[data-theme="dark"] .text-ink-soft { color: #9fb0c9 !important; }
+:root[data-theme="dark"] .text-ink-faint { color: #6b7d99 !important; }
+:root[data-theme="dark"] .text-brand-700 { color: #93b4f5 !important; }
+:root[data-theme="dark"] .text-amber-700,
+:root[data-theme="dark"] .text-amber-900 { color: #fcd9a8 !important; }
+:root[data-theme="dark"] .border-slate-100 { border-color: #1c2740 !important; }
+:root[data-theme="dark"] .border-slate-200 { border-color: #24314e !important; }
+:root[data-theme="dark"] .border-slate-300 { border-color: #2c3a5c !important; }
+:root[data-theme="dark"] .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #1c2740 !important; }
+:root[data-theme="dark"] .ring-slate-100 { --tw-ring-color: #24314e !important; }
+:root[data-theme="dark"] .hover\:bg-slate-50:hover,
+:root[data-theme="dark"] .hover\:bg-brand-50:hover { background-color: #1b2740 !important; }
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select { background-color: #0f1729; color: #e2e8f0; }
+:root[data-theme="dark"] input[type="range"] { background: #24314e; }
+:root[data-theme="dark"] input[type="range"].range-fill { background: linear-gradient(to right, var(--brand) 0%, var(--brand) var(--pct, 0%), #24314e var(--pct, 0%), #24314e 100%); }
+:root[data-theme="dark"] input[type="range"]::-moz-range-track { background: #24314e; }
+:root[data-theme="dark"] input[type="range"]::-webkit-slider-thumb { border-color: #111a2e; }
+:root[data-theme="dark"] .scroll-x::-webkit-scrollbar-thumb { background: #334166; }
+:root[data-theme="dark"] .stat-tile { background-image: linear-gradient(to bottom right, #1a2747, #111a2e) !important; }
+:root[data-theme="dark"] .dataset-strip { background-image: linear-gradient(to right, #1a2747, #111a2e, #13263a) !important; border-color: #24314e !important; }
+/* Charts keep a light background so exported figures look the same. */
+:root[data-theme="dark"] .chart-svg { background-color: #f8fafc; border-radius: 8px; }
+:root[data-theme="dark"] .shadow-card,
+:root[data-theme="dark"] .shadow-lift { box-shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px -12px rgba(0,0,0,.55) !important; }
+/* ---- Typography and focus ---- */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  letter-spacing: -0.02em;
+}
+/* Tabular figures for aligned numbers. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+::selection {
+  background: rgba(30, 64, 175, 0.18);
+}
+
+/* Keyboard focus ring. */
+:focus-visible {
+  outline: 2px solid rgba(30, 64, 175, 0.55);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+/* ---- Range sliders ---- */
+/* .range-fill colors the track up to the --pct value set by RangeSlider. */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].range-fill {
+  background: linear-gradient(to right, var(--brand) 0%, var(--brand) var(--pct, 0%), #e2e8f0 var(--pct, 0%), #e2e8f0 100%);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--brand);
+  border: 3px solid #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+}
+input[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 6px rgba(30, 64, 175, 0.18);
+}
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 5px rgba(30, 64, 175, 0.25);
+}
+/* Firefox track, progress and thumb. */
+input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+input[type="range"]::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--brand);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--brand);
+  border: 3px solid #fff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+input[type="range"]:hover::-moz-range-thumb {
+  transform: scale(1.18);
+}
+input[type="range"]:active::-moz-range-thumb {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 6px rgba(30, 64, 175, 0.18);
+}
+/* ---- Content swap animation ---- */
+@keyframes swapIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.swap-in {
+  animation: swapIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* ---- Landing page ---- */
+/* Full-screen campus photo with a slow drift and a dark gradient overlay. */
+.fluid-bg {
+  background: #061228;
+  isolation: isolate;
+}
+.fluid-bg::before,
+.fluid-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fluid-bg::before {
+  z-index: 0;
+  inset: -3%;
+  background: url("/landing-cgu-dsc-3851.jpg") center / cover no-repeat;
+  transform: scale(1);
+  transform-origin: 62% 58%;
+  animation: campusDrift 24s ease-in-out infinite alternate;
+}
+.fluid-bg::after {
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(6, 18, 40, 0.84) 0%, rgba(8, 24, 52, 0.66) 34%, rgba(8, 24, 52, 0.22) 58%, rgba(8, 24, 52, 0) 78%),
+    linear-gradient(180deg, rgba(6, 18, 40, 0.12) 0%, rgba(6, 18, 40, 0.04) 45%, rgba(6, 18, 40, 0.18) 100%);
+}
+.fluid-bg p + p {
+  color: rgba(207, 250, 254, 0.92);
+  font-size: 0.875rem;
+  letter-spacing: 0.24em;
+  margin-top: 1.5rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+/* Staggered entrance of the landing page elements. */
+.landing-logo,
+.landing-title,
+.landing-subtitle,
+.landing-eyebrow,
+.landing-cta {
+  animation: landingRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.landing-logo { animation-delay: 0.06s; }
+.landing-title { animation-delay: 0.16s; }
+.landing-subtitle { animation-delay: 0.9s; }
+.landing-eyebrow { animation-delay: 1.04s; }
+.landing-cta { animation-delay: 1.16s; }
+.landing-logo img {
+  animation: logoBreath 4.5s ease-in-out infinite;
+}
+/* Typewriter caret after the animated subtitle. */
+.typewriter-text {
+  display: inline-flex;
+  align-items: baseline;
+}
+.typewriter-caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.78em;
+  margin-left: 0.08em;
+  border-radius: 999px;
+  background: rgba(207, 250, 254, 0.95);
+  animation: caretBlink 0.86s steps(2, start) infinite;
+}
+/* Light sweep across the call-to-action button on hover. */
+.landing-cta::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -45%;
+  width: 38%;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(30, 64, 175, 0.18), transparent);
+  transition: left 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.landing-cta:hover::after {
+  left: 110%;
+}
+@keyframes campusDrift {
+  from { transform: scale(1) translate3d(-0.5%, -0.3%, 0); }
+  to { transform: scale(1.04) translate3d(0.6%, 0.35%, 0); }
+}
+@keyframes landingRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+@keyframes logoBreath {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.018); }
+}
+@keyframes caretBlink {
+  0%, 46% { opacity: 1; }
+  47%, 100% { opacity: 0; }
+}
+/* ---- Animated background blobs ---- */
+.fluid-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  mix-blend-mode: screen;
+  opacity: 0.8;
+  will-change: transform;
+  pointer-events: none;
+}
+@keyframes drift1 {
+  0%   { transform: translate(-6%, -8%)  scale(1); }
+  25%  { transform: translate(28%, 12%)  scale(1.25); }
+  50%  { transform: translate(8%, 34%)   scale(0.95); }
+  75%  { transform: translate(-18%, 16%) scale(1.15); }
+  100% { transform: translate(-6%, -8%)  scale(1); }
+}
+@keyframes drift2 {
+  0%   { transform: translate(10%, 6%)   scale(1.1); }
+  30%  { transform: translate(-22%, 24%) scale(0.9); }
+  55%  { transform: translate(-4%, -18%) scale(1.3); }
+  80%  { transform: translate(20%, 8%)   scale(1); }
+  100% { transform: translate(10%, 6%)   scale(1.1); }
+}
+@keyframes drift3 {
+  0%   { transform: translate(4%, 20%)   scale(1); }
+  35%  { transform: translate(24%, -14%) scale(1.2); }
+  60%  { transform: translate(-16%, 6%)  scale(1.35); }
+  85%  { transform: translate(6%, 26%)   scale(0.95); }
+  100% { transform: translate(4%, 20%)   scale(1); }
+}
+@keyframes drift4 {
+  0%   { transform: translate(-12%, 10%) scale(1.15); }
+  25%  { transform: translate(14%, -20%) scale(0.9); }
+  50%  { transform: translate(26%, 14%)  scale(1.25); }
+  75%  { transform: translate(-8%, 28%)  scale(1); }
+  100% { transform: translate(-12%, 10%) scale(1.15); }
+}
+/* Blob positions, colors and drift timings. */
+.fb1 { left: -10rem; top: -12rem;    width: 46rem; height: 46rem;
+  background: radial-gradient(circle at center, #2f5fd0 0%, rgba(47,95,208,0) 68%);
+  animation: drift1 26s ease-in-out infinite; }
+.fb2 { right: -12rem; top: -6rem;    width: 40rem; height: 40rem;
+  background: radial-gradient(circle at center, #0ea5b7 0%, rgba(14,165,183,0) 66%);
+  animation: drift2 34s ease-in-out infinite; }
+.fb3 { left: 20%; bottom: -16rem;    width: 44rem; height: 44rem;
+  background: radial-gradient(circle at center, #1b3a9c 0%, rgba(27,58,156,0) 70%);
+  animation: drift3 22s ease-in-out infinite; }
+.fb4 { right: 6%; bottom: -10rem;    width: 34rem; height: 34rem;
+  background: radial-gradient(circle at center, #38bdf8 0%, rgba(56,189,248,0) 64%);
+  animation: drift4 38s ease-in-out infinite; }
+/* Turn off landing and navigation animations when reduced motion is preferred. */
+@media (prefers-reduced-motion: reduce) {
+  .fluid-blob { animation: none !important; }
+  .fluid-bg::before,
+  .landing-logo,
+  .landing-title,
+  .landing-subtitle,
+  .landing-eyebrow,
+  .landing-cta,
+  .landing-logo img,
+  .typewriter-caret,
+  .page-transition,
+  .step-panel,
+  .step-pill-active::after {
+    animation: none !important;
+  }
+}
+/* ---- Chart animations ---- */
+/* Line drawing for SVG paths (paths use pathLength="1"). */
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: drawLine 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+/* Bars growing from the left. */
+@keyframes growX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.grow-x {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: growX 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes growXc {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+/* Hoverable data points. */
+.svg-dot {
+  cursor: pointer;
+  transition: opacity 0.12s ease;
+}
+.svg-dot:hover {
+  opacity: 1 !important;
+  stroke: #0f172a;
+  stroke-width: 0.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .grow-x {
+    animation: none;
+    transform: none;
+  }
+}
+/* ---- Scroll areas and drop targets ---- */
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* Highlight for a file drop zone while a file is dragged over it. */
+.drop-target {
+  outline: 2px solid #1e40af;
+  outline-offset: -2px;
+  background-color: #eff4ff;
+}
+:root[data-theme="dark"] .drop-target { background-color: rgba(47, 95, 208, 0.18); }
+/* Charts scroll horizontally inside their card instead of widening the page. */
+.chart-scroll {
+  width: 100%;
+  max-width: 100%;
+  contain: inline-size;
+}
+.chart-svg {
+  display: block;
+  margin-inline: auto;
+  max-width: none;
+}
+.scroll-x::-webkit-scrollbar {
+  height: 8px;
+}
+.scroll-x::-webkit-scrollbar-thumb {
+  background: #c7cef0;
+  border-radius: 8px;
+}
+.scroll-x::-webkit-scrollbar-thumb:hover {
+  background: #a5aee6;
+}
+/* ---- Page and step transitions ---- */
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-in {
+  animation: floatIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* Page change: slide in from the right, or from the left with .page-back. */
+.page-transition {
+  animation: pageForward 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.page-back {
+  animation-name: pageBack;
+}
+@keyframes pageForward {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, 8px, 0) scale(0.992);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+@keyframes pageBack {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 8px, 0) scale(0.992);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+/* Wizard step panels and the shimmer on the active step pill. */
+.step-panel {
+  animation: navSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.step-pill {
+  position: relative;
+  overflow: hidden;
+}
+.step-pill > * {
+  position: relative;
+  z-index: 1;
+}
+.step-pill-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.18) 45%, transparent 75%);
+  transform: translateX(-100%);
+  animation: activeSweep 2.2s ease-in-out infinite;
+}
+@keyframes navSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes activeSweep {
+  0%, 45% { transform: translateX(-100%); }
+  72%, 100% { transform: translateX(100%); }
+}
+/* Staggered entrance for the children of a container. */
+.stagger > * {
+  animation: floatIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger > *:nth-child(3) { animation-delay: 0.10s; }
+.stagger > *:nth-child(4) { animation-delay: 0.14s; }
+.stagger > *:nth-child(5) { animation-delay: 0.18s; }
+.stagger > *:nth-child(6) { animation-delay: 0.22s; }
+.stagger > *:nth-child(7) { animation-delay: 0.26s; }
+.stagger > *:nth-child(8) { animation-delay: 0.30s; }
+.stagger > *:nth-child(n + 9) { animation-delay: 0.34s; }
+/* Card lift on hover. */
+.hover-lift {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  will-change: transform;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+}
+/* Near-instant animations and transitions for everything when reduced motion is preferred. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hover-lift:hover {
+    transform: none;
+  }
+}
+/* ---- Custom cursors ---- */
+/* Blue hand cursors (pointer, not allowed, grab, grabbing) as 32 px PNGs for 1x, 1.25x, 1.5x, 2x
+   and 3x screens, so the cursor stays sharp at every screen density and Windows scaling. 1.5x and
+   up are reduced from the artwork (scripts/make_cursors_from_art.py); 1x and 1.25x are
+   pixel-aligned drawings of the same hands (scripts/make_cursors.mjs).
+   Standard cursors are the fallback. */
+.cursor-grab-blue {
+  cursor: url("/cursors/grab.png") 16 16, grab;
+  cursor: -webkit-image-set(url("/cursors/grab.png") 1x, url("/cursors/grab@1.25x.png") 1.25x, url("/cursors/grab@1.5x.png") 1.5x, url("/cursors/grab@2x.png") 2x, url("/cursors/grab@3x.png") 3x) 16 16, grab;
+  cursor: image-set(url("/cursors/grab.png") 1x, url("/cursors/grab@1.25x.png") 1.25x, url("/cursors/grab@1.5x.png") 1.5x, url("/cursors/grab@2x.png") 2x, url("/cursors/grab@3x.png") 3x) 16 16, grab;
+}
+.cursor-grabbing-blue {
+  cursor: url("/cursors/grabbing.png") 16 16, grabbing;
+  cursor: -webkit-image-set(url("/cursors/grabbing.png") 1x, url("/cursors/grabbing@1.25x.png") 1.25x, url("/cursors/grabbing@1.5x.png") 1.5x, url("/cursors/grabbing@2x.png") 2x, url("/cursors/grabbing@3x.png") 3x) 16 16, grabbing;
+  cursor: image-set(url("/cursors/grabbing.png") 1x, url("/cursors/grabbing@1.25x.png") 1.25x, url("/cursors/grabbing@1.5x.png") 1.5x, url("/cursors/grabbing@2x.png") 2x, url("/cursors/grabbing@3x.png") 3x) 16 16, grabbing;
+}
+:is(a[href], button, [role="button"], [role="option"], [role="tab"], summary, label, select,
+    input[type="checkbox"], input[type="radio"], input[type="range"], input[type="file"], .cursor-pointer):not(:disabled):not([aria-disabled="true"]) {
+  cursor: url("/cursors/pointer.png") 12 1, pointer;
+  cursor: -webkit-image-set(url("/cursors/pointer.png") 1x, url("/cursors/pointer@1.25x.png") 1.25x, url("/cursors/pointer@1.5x.png") 1.5x, url("/cursors/pointer@2x.png") 2x, url("/cursors/pointer@3x.png") 3x) 12 1, pointer;
+  cursor: image-set(url("/cursors/pointer.png") 1x, url("/cursors/pointer@1.25x.png") 1.25x, url("/cursors/pointer@1.5x.png") 1.5x, url("/cursors/pointer@2x.png") 2x, url("/cursors/pointer@3x.png") 3x) 12 1, pointer;
+}
+:is(a[href], button, [role="button"], [role="option"], [role="tab"], summary, label, select,
+    input, textarea, .cursor-pointer):is(:disabled, [aria-disabled="true"]),
+.cursor-not-allowed {
+  cursor: url("/cursors/not-allowed.png") 12 1, not-allowed;
+  cursor: -webkit-image-set(url("/cursors/not-allowed.png") 1x, url("/cursors/not-allowed@1.25x.png") 1.25x, url("/cursors/not-allowed@1.5x.png") 1.5x, url("/cursors/not-allowed@2x.png") 2x, url("/cursors/not-allowed@3x.png") 3x) 12 1, not-allowed;
+  cursor: image-set(url("/cursors/not-allowed.png") 1x, url("/cursors/not-allowed@1.25x.png") 1.25x, url("/cursors/not-allowed@1.5x.png") 1.5x, url("/cursors/not-allowed@2x.png") 2x, url("/cursors/not-allowed@3x.png") 3x) 12 1, not-allowed;
+}
+/* Text cursor for text inputs. */
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="button"], [type="submit"]), textarea):not(:disabled) { cursor: text; }
+/* Grabbing cursor everywhere while rows are dragged. */
+body.dragging-rows, body.dragging-rows * {
+  cursor: url("/cursors/grabbing.png") 16 16, grabbing !important;
+  cursor: -webkit-image-set(url("/cursors/grabbing.png") 1x, url("/cursors/grabbing@1.25x.png") 1.25x, url("/cursors/grabbing@1.5x.png") 1.5x, url("/cursors/grabbing@2x.png") 2x, url("/cursors/grabbing@3x.png") 3x) 16 16, grabbing !important;
+  cursor: image-set(url("/cursors/grabbing.png") 1x, url("/cursors/grabbing@1.25x.png") 1.25x, url("/cursors/grabbing@1.5x.png") 1.5x, url("/cursors/grabbing@2x.png") 2x, url("/cursors/grabbing@3x.png") 3x) 16 16, grabbing !important;
+  user-select: none !important;
+}
+/* Floating chip that follows the pointer while dragging an ID column. */
+.id-drag-chip {
+  position: fixed; left: 0; top: 0; z-index: 100; pointer-events: none;
+  border-radius: 4px; background: #334155; color: #fff; padding: 2px 6px;
+  font-size: 10px; font-weight: 600; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+}
+/* ---- Layout helpers ---- */
+/* Full-height app shell using dynamic viewport units when supported. */
+.app-shell { height: 100vh; height: 100dvh; }
+/* During figure export, charts are not clipped by their scroll container. */
+.export-fit .chart-scroll { overflow: visible; contain: none; }
+.export-fit svg.chart-svg { width: 100% !important; height: auto !important; }
+/* Scrolling figure previews keep room for the scrollbar, so their width (and the preview size) stays fixed. */
+[data-scroll-preview] {
+  scrollbar-gutter: stable;
+}
