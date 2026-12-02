@@ -150,7 +150,7 @@ EasyOmicsMarker compared with existing tools for omics biomarker analysis:
 <tr><td>Compact panel search</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td><td align="center">–</td><td align="center">–</td></tr>
 <tr><td>Feature-set comparison</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td><td align="center">–</td><td align="center">–</td><td align="center">–</td><td align="center">–</td><td align="center">–</td></tr>
 <tr><td colspan="9"><b>Modeling and validation</b></td></tr>
-<tr><td>Number of models</td><td align="center"><b>13</b></td><td align="center">23</td><td align="center">6</td><td align="center">4</td><td align="center">7</td><td align="center">13</td><td align="center">6</td><td align="center">4</td></tr>
+<tr><td>Number of models</td><td align="center"><b>13</b></td><td align="center">23</td><td align="center">6</td><td align="center">5</td><td align="center">7</td><td align="center">13</td><td align="center">6</td><td align="center">4</td></tr>
 <tr><td>Hyperparameter tuning</td><td align="center">✅</td><td align="center">–</td><td align="center">✅</td><td align="center">–</td><td align="center">–</td><td align="center">✅</td><td align="center">✅</td><td align="center">✅</td></tr>
 <tr><td>Validation</td><td align="center"><b>Nested CV and hold-out test set</b></td><td align="center">CV</td><td align="center">Nested CV</td><td align="center">CV</td><td align="center">CV</td><td align="center">Hold-out test set</td><td align="center">CV</td><td align="center">CV</td></tr>
 <tr><td colspan="9"><b>Privacy and access</b></td></tr>
