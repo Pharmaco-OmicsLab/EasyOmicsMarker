@@ -7,6 +7,8 @@
 Find, validate, and explain biomarkers from your omics data in a few clicks.<br>
 Everything runs in your browser, so your data never leaves your computer.
 
+<a href="https://easyomicsmarker.vercel.app"><img src="https://img.shields.io/badge/▶%20Run%20EasyOmicsMarker-Open%20the%20web%20app-1E40AF?style=for-the-badge" alt="Run EasyOmicsMarker in your browser" height="40"></a>
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-1E40AF.svg)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-14.2-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![Pyodide](https://img.shields.io/badge/Pyodide-0.27.2-6D28D9)](https://pyodide.org/)
