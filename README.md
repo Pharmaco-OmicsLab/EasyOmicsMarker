@@ -4,8 +4,8 @@
 
 ### Machine learning for omics biomarkers, without writing code.
 
-Find, validate and explain biomarkers from your omics data in a few clicks.<br>
-Everything runs in your browser, so your data never leave your computer.
+Find, validate, and explain biomarkers from your omics data in a few clicks.<br>
+Everything runs in your browser, so your data never leaves your computer.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-1E40AF.svg)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-14.2-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
@@ -58,7 +58,7 @@ Everything runs in your browser, so your data never leave your computer.
 
 EasyOmicsMarker is a no-code web application that takes bench scientists and clinicians through a complete machine-learning analysis of omics data. Upload a table of measurements, define the outcome, and the app guides you step by step: quality control, model training, nested cross-validation, explanations, and a report with methods and results ready for a manuscript.
 
-It is built for people who know their biology but not Python or R. Every model is fitted in Python compiled to WebAssembly ([Pyodide](https://pyodide.org/)) inside the browser. There is no server, no account and no upload: the data stay on your computer.
+It is built for people who know their biology but not Python or R. Every model is fitted in Python compiled to WebAssembly ([Pyodide](https://pyodide.org/)) inside the browser. There is no server, no account, and no upload: the data stay on your computer.
 
 ## Highlights
 
@@ -67,10 +67,10 @@ It is built for people who know their biology but not Python or R. Every model i
 <td width="50%" valign="top">
 
 **🎯 Three prediction tasks**<br>
-Two-class, multi-class and survival (time to event).
+Two-class, multi-class, and survival (time-to-event).
 
 **🧹 Data quality first**<br>
-Missing values, distributions, PCA and the Kaplan-Meier curve of the cohort, before any model is trained.
+Missing values, distributions, PCA, and the Kaplan-Meier curve of the cohort, before any model is trained.
 
 **🧭 Four analysis modes**<br>
 Single model, compare algorithms, compare feature sets, and optimal panel search.
@@ -79,10 +79,10 @@ Single model, compare algorithms, compare feature sets, and optimal panel search
 Train several algorithms on identical splits and keep the features they agree on.
 
 **✅ Rigorous validation**<br>
-Nested cross-validation with repeated seeds. Imputation, scaling and tuning are fitted inside the training folds only.
+Nested cross-validation with repeated seeds. Imputation, scaling, and tuning are fitted inside the training folds only.
 
 **🔍 Explainable results**<br>
-See which features drive each prediction, for every model.
+See which features drive each prediction for every model.
 
 </td>
 <td width="50%" valign="top">
@@ -100,7 +100,7 @@ Journal-style figures (Nature, JAMA, Lancet, NEJM), assembled figure panels, CSV
 A tutorial on every page, plain-language hints, and warnings when a setting may mislead.
 
 **🔒 Private by design**<br>
-No server, no account, no upload. Your data stay in your browser.
+No server, no account, no upload. Your data stays in your browser.
 
 **🆓 Free and open source**<br>
 MIT licensed. Use it online or run it on your own computer.
@@ -173,7 +173,7 @@ EasyOmicsMarker compared with existing tools for omics biomarker analysis:
 
 ### Use the web app
 
-1. Open **[easyomicsmarker.vercel.app](https://easyomicsmarker.vercel.app)** in a recent version of Chrome, Edge, Firefox or Safari.
+1. Open **[easyomicsmarker.vercel.app](https://easyomicsmarker.vercel.app)** in a recent version of Chrome, Edge, Firefox, or Safari.
 2. Click **Run Analysis**.
 3. Follow the steps in the sidebar. Click **Tutorial** at the top right at any time for a walkthrough of the page you are on.
 
@@ -189,7 +189,7 @@ Not ready with your own data? Pick a built-in example on the Data step:
 
 ### Run it on your own computer
 
-If you prefer not to use our hosted web app, for example on a network without internet access or under your institution's data policy, you can install and run EasyOmicsMarker locally.
+If you prefer not to use our hosted web app, for example, on a network without internet access or under your institution's data policy, you can install and run EasyOmicsMarker locally.
 
 **Requirements:** [Node.js](https://nodejs.org/) 18 or later and [Git](https://git-scm.com/).
 
@@ -253,7 +253,7 @@ The AI assistant panel and the Export page have their own tours too.
 | 6 | **Features** | Select the features to use |
 | 7 | **Models** | Choose the algorithms |
 | 8 | **Explanations** | Turn feature explanations on or off |
-| 9 | **Validation** | Set the cross-validation folds, training ratio and repeats |
+| 9 | **Validation** | Set the cross-validation folds, training ratio, and repeats |
 | 10 | **Review** | Check the settings and run |
 | 11 | **Results** | Explore metrics, plots and explanations |
 | 12 | **Export** | Download figures, tables and the report |
@@ -270,11 +270,11 @@ Files are `.csv` or Excel, with samples in rows and features in columns. Values 
 | Class (two-class, multi-class) | Two classes, or three or more classes |
 | Follow-up time (survival) | Numeric time to the event or to the last follow-up |
 | Event (survival) | `1` for an event, `0` for censored |
-| Features | Numeric columns: genes, proteins, metabolites or clinical variables |
+| Features | Numeric columns: genes, proteins, metabolites, or clinical variables |
 
 - **Files with features in rows** are detected and transposed.
 - **Outcome columns** (class, time, event) are detected automatically and kept out of the predictors. If a column is detected wrongly, you can tick it to use it as a predictor anyway.
-- **Missing values** are handled on the Quality step: kNN or median imputation, or dropping features or samples.
+- **Missing values** are handled in the Quality step: kNN or median imputation, or dropping features or samples.
 
 ### Choosing an analysis
 
@@ -291,16 +291,16 @@ Performance is estimated with **nested cross-validation**:
 
 - The **outer loop** estimates how well the model generalizes: each fold is scored by a model that never saw it during training or tuning.
 - The **inner loop** tunes the hyperparameters within each outer training fold.
-- **Imputation, scaling and feature selection** are fitted on the training folds only, so no information leaks from the test folds.
+- **Imputation, scaling, and feature selection** are fitted on the training folds only, so no information leaks from the test folds.
 - **Repeated seeds** show how stable the results are.
 
-Optimal panel search also keeps a **held-out test set** that is used only once, to check the final panel.
+Optimal panel search also keeps a **held-out test set** that is used only once to check the final panel.
 
 ### Reading the results
 
 - **Summary tiles:** the main metric of each model at a glance.
 - **Two-class and multi-class:** ROC and precision-recall curves, confusion matrix, calibration, and per-class metrics.
-- **Survival:** Kaplan-Meier curves by predicted risk group with the log-rank test, time-dependent ROC and AUC, Brier score and hazard ratios.
+- **Survival:** Kaplan-Meier curves by predicted risk group with the log-rank test, time-dependent ROC and AUC, Brier score, and hazard ratios.
 - **Importance and explanations:** which features drive each model's predictions.
 - **Consensus:** the features most models agree on, with a Venn or UpSet plot of model agreement.
 
@@ -312,10 +312,10 @@ On the Consensus tab, click **Analyze these consensus features in a new run**. A
 
 ### Exporting figures, tables and the report
 
-- **Figures:** PNG, JPG, PDF or TIFF at 300 or 600 DPI (or a custom resolution), in a generic style or the style of Nature, JAMA, The Lancet or NEJM.
-- **Figure panels:** assemble several plots into one multi-panel figure labeled A, B, C…. Plots are grouped by type, so a whole group can be added, removed or moved at once, and the group button puts several plots under one letter, side by side or stacked.
-- **Tables:** every result table as CSV.
-- **Report:** methods and results written for you, with references, in Markdown, Word or PDF.
+- **Figures:** PNG, JPG, PDF, or TIFF at 300 or 600 DPI (or a custom resolution).
+- **Figure panels:** assemble several plots into one multi-panel figure labeled A, B, C…. Plots are grouped by type, so a whole group can be added, removed, or moved at once, and the group button puts several plots under one letter, side by side or stacked.
+- **Tables:** Every result table as CSV.
+- **Report:** methods and results written for you, with references, in Markdown or PDF.
 
 ---
 
@@ -345,8 +345,8 @@ The assistant uses **your own API key**. Your questions go straight from your br
 ### Adding your API key
 
 1. Open Omics.AI and click **Model and API key**.
-2. **Provider:** choose one of the providers above.
-3. **API key:** paste your key and click **Check key**. With OpenRouter you can instead click **Connect with OpenRouter** and sign in, with no key to copy.
+2. **Provider:** Choose one of the providers above.
+3. **API key:** paste your key and click **Check key**. With OpenRouter, you can instead click **Connect with OpenRouter** and sign in, with no key to copy.
 4. **Model:** pick a model from the list, or click **Find working models**. The app sends a one-word test to the most likely models and stops after five that work, to save your quota.
 5. Tick **Remember keys on this device** if you want the key kept for next time. It is stored only in this browser.
 
@@ -366,34 +366,34 @@ Each provider has a step-by-step guide in the panel: click the **Step-by-step gu
 1. Sign in at [aistudio.google.com](https://aistudio.google.com/) with a Google account.
 2. Open [API keys](https://aistudio.google.com/apikey) and click **Create API key**.
 3. Choose a project for the key (new accounts get a default project).
-4. Copy the key and paste it in the app.
+4. Copy the key and paste it into the app.
 
 **OpenAI**
 1. Sign in at [platform.openai.com](https://platform.openai.com/).
 2. Add a payment method and credit under [Billing](https://platform.openai.com/settings/organization/billing/overview).
 3. Open [API keys](https://platform.openai.com/api-keys) and click **Create new secret key**.
-4. Copy the key (shown only once) and paste it in the app.
+4. Copy the key (shown only once) and paste it into the app.
 
 **Anthropic**
 1. Sign up for a Claude Console account at [platform.claude.com](https://platform.claude.com/) (separate from a claude.ai subscription).
 2. Buy credits under [Billing](https://platform.claude.com/settings/billing).
 3. Open [API keys](https://platform.claude.com/settings/keys) and click **Create key**.
-4. Copy the key (shown only once) and paste it in the app.
+4. Copy the key (shown only once) and paste it into the app.
 
 **Qwen**
 1. Create an account at [alibabacloud.com](https://www.alibabacloud.com/).
 2. Open [Model Studio](https://modelstudio.console.alibabacloud.com/ap-southeast-1) and agree to the terms to activate the free quota.
 3. Open [API Key](https://modelstudio.console.alibabacloud.com/ap-southeast-1/settings/api-key) and click **Create API Key**.
-4. Copy the key (shown only once) and paste it in the app. To avoid charges after the free quota, turn on **Free Quota Only** in the console.
+4. Copy the key (shown only once) and paste it into the app. To avoid charges after the free quota, turn on **Free Quota Only** in the console.
 
 </details>
 
 ### Running a private model with LM Studio
 
-With Local AI, the model runs on your own computer and nothing leaves it. It is free, and it is the only option that can receive patient-level data. You need a fairly strong computer (16 GB of memory or more).
+With Local AI, the model runs on your own computer, and nothing leaves it. It is free, and it is the only option that can receive patient-level data. You need a fairly strong computer (16 GB of memory or more).
 
 1. Install [LM Studio](https://lmstudio.ai/) and open it.
-2. Download a model that reads images (marked as vision), for example Gemma or Qwen-VL.
+2. Download a model that reads images (marked as vision), for example, Gemma or Qwen-VL.
 3. In LM Studio, switch on the local server and turn on **Enable CORS**.
 4. In Omics.AI, choose **Local AI**, keep the address `http://localhost:1235/v1` (or use the address LM Studio shows), and pick your model.
 
@@ -404,11 +404,11 @@ If you switched on authentication in LM Studio, paste its API token as the key. 
 1. Get the server address (it usually ends in `/v1`) and, if needed, an API key from your IT team. The server must be OpenAI-compatible and allow requests from this site (CORS).
 2. In Omics.AI, choose **Local AI**, replace the address with your server's, and paste the key.
 3. Click **Check key**, then pick a model or use **Find working models**.
-4. Tick **This server is approved for patient data at my institution** only if your institution has approved it. Otherwise patient-level data stay on your computer.
+4. Tick **This server is approved for patient data at my institution** only if your institution has approved it. Otherwise, patient-level data stay on your computer.
 
 ### What the assistant can see
 
-You choose what to share with each message: summaries of the data, settings, metrics, plots and tables. With a cloud provider, **patient IDs and per-patient values are never sent**. Only Local AI on your own computer, or an institution server you have marked as approved, can receive patient-level data, and only if you tick them.
+You choose what to share with each message: summaries of the data, settings, metrics, plots, and tables. With a cloud provider, **patient IDs and per-patient values are never sent**. Only Local AI on your own computer, or an institution server you have marked as approved, can receive patient-level data, and only if you tick them.
 
 ---
 
@@ -468,12 +468,12 @@ Survival models, SHAP, SurvSHAP(t) and CatBoost are implemented in NumPy and fol
 ```text
 EasyOmicsMarker/
 ├── app/                  Next.js pages, layout and global styles
-├── components/           Charts, AI chat panel, guided tour and UI components
-├── lib/                  Data handling, export, report writing, AI providers and the worker bridge
+├── components/           Charts, AI chat panel, guided tour, and UI components
+├── lib/                  Data handling, export, report writing, AI providers, and the worker bridge
 │   └── ml.worker.js      Web worker that runs Pyodide
 ├── python/
 │   └── ml_pipeline.py    Machine-learning pipeline run inside the browser
-├── public/               Built-in example datasets, templates and images
+├── public/               Built-in example datasets, templates, and images
 └── assets/               Images used in this README
 ```
 
@@ -488,7 +488,7 @@ EasyOmicsMarker/
 <details>
 <summary><b>Is my data uploaded anywhere?</b></summary>
 <br>
-No. The file is read by your browser and every model is trained on your computer. The only optional exception is the AI assistant, which sends only what you choose, and never patient-level data to cloud providers.
+No. The file is read by your browser, and every model is trained on your computer. The only optional exception is the AI assistant, which sends only what you choose, and never patient-level data to cloud providers.
 </details>
 
 <details>
@@ -506,7 +506,7 @@ The first run downloads the Python runtime and its scientific packages into your
 <details>
 <summary><b>Do I need to know machine learning?</b></summary>
 <br>
-No. Every step has defaults that suit most studies, a tutorial, and plain-language hints. The app also warns you when a setting may give misleading results, for example a dataset that is too small for the chosen validation.
+No. Every step has defaults that suit most studies, a tutorial, and plain-language hints. The app also warns you when a setting may give misleading results, for example, a dataset that is too small for the chosen validation.
 </details>
 
 <details>
@@ -562,7 +562,7 @@ Released under the [MIT License](LICENSE).
 - [Kien Doan](https://github.com/kientrungdoan) (Developer)
 
 
-Questions, bug reports and feature requests are welcome in [GitHub Issues](https://github.com/datalegacy/EasyOmicsMarker/issues).
+Questions, bug reports, and feature requests are welcome in [GitHub Issues](https://github.com/datalegacy/EasyOmicsMarker/issues).
 
 <div align="center">
 <br>
