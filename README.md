@@ -246,7 +246,7 @@ The AI assistant panel and the Export page have their own tours too.
 | # | Step | What you do |
 | :-: | --- | --- |
 | 1 | **Mode** | Choose two-class, multi-class or survival |
-| 2 | **Data** | Upload a CSV or Excel file, or pick an example |
+| 2 | **Data** | Upload a CSV or TSV file, or pick an example |
 | 3 | **Target** | Choose the class column, or the follow-up time and event columns |
 | 4 | **Quality** | Review the data and choose how missing values and scaling are handled |
 | 5 | **Analysis** | Single model, compare algorithms, compare feature sets or optimal panel search |
@@ -262,7 +262,7 @@ You can go back to any earlier step from the sidebar.
 
 ### Preparing your data
 
-Files are `.csv` or Excel, with samples in rows and features in columns. Values should be normalized and, for omics data, log-transformed. The **Download sample data** button on the Data step gives a template for each task.
+Files are `.csv` or `.tsv`, with samples in rows and features in columns. Values should be normalized and, for omics data, log-transformed. The **Download sample data** button on the Data step gives a template for each task.
 
 | Column | Content |
 | --- | --- |
@@ -315,7 +315,7 @@ On the Consensus tab, click **Analyze these consensus features in a new run**. A
 - **Figures:** PNG, JPG, PDF, or TIFF at 300 or 600 DPI (or a custom resolution).
 - **Figure panels:** assemble several plots into one multi-panel figure labeled A, B, C…. Plots are grouped by type, so a whole group can be added, removed, or moved at once, and the group button puts several plots under one letter, side by side or stacked.
 - **Tables:** Every result table as CSV.
-- **Report:** methods and results written for you, with references, in Markdown or PDF.
+- **Report:** methods and results written for you, with references, in HTML or PDF.
 
 ---
 
@@ -524,7 +524,7 @@ Run it locally (see <a href="#run-it-on-your-own-computer">Run it on your own co
 <details>
 <summary><b>How do I report a bug or ask for a feature?</b></summary>
 <br>
-Open an issue on <a href="https://github.com/datalegacy/EasyOmicsMarker/issues">GitHub Issues</a> or email us (see <a href="#contact">Contact</a>).
+Open an issue on <a href="https://github.com/Pharmaco-OmicsLab/EasyOmicsMarker/issues">GitHub Issues</a> or email us (see <a href="#contact">Contact</a>).
 </details>
 
 ---
@@ -539,7 +539,7 @@ A manuscript describing EasyOmicsMarker is in preparation. Until it is published
   author = {Le, Hoang Bach Dat and Long, Nguyen Phuoc},
   year   = {2026},
   version = {1.0.0},
-  url    = {https://github.com/datalegacy/EasyOmicsMarker}
+  url    = {https://github.com/Pharmaco-OmicsLab/EasyOmicsMarker}
 }
 ```
 
@@ -562,7 +562,7 @@ Released under the [MIT License](LICENSE).
 - [Kien Doan](https://github.com/kientrungdoan) (Developer)
 
 
-Questions, bug reports, and feature requests are welcome in [GitHub Issues](https://github.com/datalegacy/EasyOmicsMarker/issues).
+Questions, bug reports, and feature requests are welcome in [GitHub Issues](https://github.com/Pharmaco-OmicsLab/EasyOmicsMarker/issues).
 
 <div align="center">
 <br>
