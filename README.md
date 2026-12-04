@@ -185,9 +185,9 @@ Not ready with your own data? Pick a built-in example on the Data step:
 
 | Example | Task |
 | --- | --- |
-| ICGC LIRI-JP, liver cancer | Two-class (tumor vs non-tumor) |
-| IBD lipidomics | Multi-class (three groups) |
-| TCGA-LIHC, liver cancer | Survival (overall survival) |
+| HCC lipidomics | Two-class (steatohepatitic vs conventional HCC) |
+| Serum proteomics, HCC (PXD046887) | Multi-class (HCC, LC, BLD, and AsC) |
+| TCGA-LIHC, immunomodulator genes | Survival (overall survival) |
 
 ### Run it on your own computer
 

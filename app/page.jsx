@@ -143,7 +143,7 @@ const PAGE_TOURS = {
     { sel: '[data-tour="expected-input"]', title: "What to upload", body: "Values should already be normalized and, for omics data, log-transformed, ideally for the candidate biomarkers from your exploratory study. The app centers and scales the features, but does not normalize or log-transform them." },
     { sel: '[data-tour="upload"]', title: "Upload a file", body: `Click or drop a CSV (or TSV / TXT) with samples in rows and features in columns${cfg.task === "survival" ? ", plus a follow-up time and an event column" : ", plus one class column"}. Excel files must be saved as CSV first. A file with features in rows is turned around automatically. Your data stays on this device and is not sent to a server.` },
     { sel: '[data-tour="sample-data"]', title: "Sample file", body: "Download a small example of the expected layout and copy its structure." },
-    { sel: '[data-tour="examples"]', title: "Built-in examples", body: `Ready-made ${cfg.task === "survival" ? "survival" : cfg.task === "multiclass" ? "multi-class" : "two-class"} datasets with their reference. Large ones are cut to their 100 most informative features so an analysis finishes in minutes in the browser. Click a selected example again to unload it.` },
+    { sel: '[data-tour="examples"]', title: "Built-in examples", body: `Ready-made ${cfg.task === "survival" ? "survival" : cfg.task === "multiclass" ? "multi-class" : "two-class"} datasets, the same ones used in the published case studies, with their reference where available. Click a selected example again to unload it.` },
     { sel: '[data-tour="data-loaded"]', title: "What was loaded", body: "The dataset name and its size (samples × features) once it is read. Check the numbers match your file." },
     { sel: '[data-tour="panel-cohort"]', title: "Testing a panel on a new cohort", body: "This run tests a panel or consensus features from an earlier analysis. Upload an independent cohort that measures them with the same names. Only the panel features are used. If some are missing, the note lists them and a smaller panel is tested." },
     { sel: '[data-tour="panel-genes"]', title: "The panel features", body: "The features the new cohort needs. Column names must match exactly." },
@@ -1390,12 +1390,12 @@ function StepData({ cfg, set, ex, onBack, onNext }) {
                   onClick={() => pickExample(e)} />
                 {e.note && <p className="mt-1 px-1 text-xs text-ink-soft">{e.note}</p>}
                 {ex && cfg.datasetId === e.id && readNotes && <div className="px-1">{readNotes}</div>}
-                {e.ref && (
-                  <p className="mt-1 truncate px-1 text-xs text-ink-faint" title={e.ref.text}>
-                    Reference: {e.ref.text}{" "}
-                    <a href={`https://doi.org/${e.ref.doi}`} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">doi:{e.ref.doi}</a>
+                {(e.refs || []).map((r) => (
+                  <p key={r.doi} className="mt-1 truncate px-1 text-xs text-ink-faint" title={r.text}>
+                    {r.label || "Reference"}: {r.text}{" "}
+                    <a href={`https://doi.org/${r.doi}`} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">doi:{r.doi}</a>
                   </p>
-                )}
+                ))}
               </div>
             ))}
           </div>
